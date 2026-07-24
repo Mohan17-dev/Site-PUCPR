@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vestibular - PUCPR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .timeline { position: relative; max-width: 800px; margin: 0 auto; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 32px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--pucpr-red), var(--pucpr-gold));
+      border-radius: 2px;
+    }
+    .timeline-item {
+      display: flex;
+      gap: 32px;
+      margin-bottom: 40px;
+      position: relative;
+    }
+    .timeline-dot {
+      width: 64px;
+      min-width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--pucpr-light);
+      border: 3px solid var(--pucpr-red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      color: var(--pucpr-red);
+      z-index: 1;
+    }
+    .timeline-content {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      padding: 28px 32px;
+      border: 1px solid var(--border-light);
+      flex: 1;
+    }
+    .timeline-content h4 { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; }
+    .timeline-content p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }
+    .timeline-content .date-badge {
+      display: inline-flex;
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--pucpr-light);
+      color: var(--pucpr-red);
+      margin-top: 12px;
+    }
+    .faq-item {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+      margin-bottom: 12px;
+      overflow: hidden;
+      transition: var(--transition);
+    }
+    .faq-item:hover { box-shadow: var(--shadow-sm); }
+    .faq-question {
+      width: 100%;
+      padding: 20px 28px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      font-family: inherit;
+      text-align: left;
+    }
+    .faq-question i { color: var(--pucpr-red); transition: var(--transition); }
+    .faq-answer {
+      padding: 0 28px 20px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      display: none;
+    }
+    .faq-item.active .faq-answer { display: block; }
+    .faq-item.active .faq-question i { transform: rotate(180deg); }
+  </style>
+</head>
+<body>
+
+  <div class="marista-bar">
+    <div class="container">
+      <div class="marista-left">
+        <a href="https://grupomarista.org.br/" target="_blank" class="marista-logo">GRUPO MARISTA</a>
+        <a href="https://grupomarista.org.br/missao-marista/" target="_blank">CONHEÇA A MISSÃO MARISTA</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="utility-bar">
+    <div class="container">
+      <ul class="utility-links">
+        <li>Login:</li>
+        <li><a href="https://www.pucpr.br/estudante/" target="_blank">Estudante</a></li>
+        <li><a href="https://www.pucpr.br/professor/" target="_blank">Professor/Colaborador</a></li>
+        <li><a href="vestibular.html" class="active">Vestibulando</a></li>
+      </ul>
+      <div class="utility-right">
+        <a href="https://api.whatsapp.com/send?phone=554132711555" target="_blank"><i class="fab fa-whatsapp"></i> Atendimento</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="header" id="header">
+    <div class="container">
+      <a href="index.html" class="logo-text">
+        <span class="sigla">PUCPR</span>
+        <span class="nome">Pontifícia Universidade Católica do Paraná</span>
+      </a>
+      <nav class="main-nav">
+        <a href="a-universidade.html">A Universidade</a>
+        <a href="escolas.html">Escolas</a>
+        <a href="graduacao.html">Graduação</a>
+        <a href="biblioteca.html">Biblioteca</a>
+        <a href="vestibular.html" class="active">Vestibular</a>
+        <button class="search-btn" onclick="toggleSearch()"><i class="fas fa-search"></i></button>
+      </nav>
+      <div class="hamburger" onclick="toggleMobileNav()"><span></span><span></span><span></span></div>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobileNav">
+    <div class="mobile-nav-header">
+      <a href="index.html" class="logo-text"><span class="sigla">PUCPR</span></a>
+      <button class="mobile-nav-close" onclick="toggleMobileNav()"><i class="fas fa-times"></i></button>
+    </div>
+    <ul>
+      <li><a href="a-universidade.html">A Universidade</a></li>
+      <li><a href="escolas.html">Escolas e Câmpus</a></li>
+      <li><a href="graduacao.html">Graduação</a></li>
+      <li><a href="biblioteca.html">Biblioteca</a></li>
+      <li><a href="vestibular.html">Vestibular</a></li>
+    </ul>
+  </div>
+
+  <div class="search-overlay" id="searchOverlay" onclick="toggleSearch()">
+    <div class="search-box" onclick="event.stopPropagation()">
+      <input type="text" placeholder="O que você está procurando?" id="searchInput">
+      <button onclick="submitSearch()"><i class="fas fa-search"></i></button>
+    </div>
+  </div>
+
+  <section class="page-hero">
+    <div class="hero-pattern"></div>
+    <div class="container">
+      <div class="page-hero-content fade-in">
+        <div class="breadcrumb">
+          <a href="index.html">Início</a> <i class="fas fa-chevron-right" style="font-size:0.6rem;"></i> Vestibular 2026
+        </div>
+        <h1>Vestibular <span class="highlight">2026</span></h1>
+        <p>Garanta sua vaga na PUCPR. Conheça as datas, etapas e como se inscrever no processo seletivo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="section-tag">Inscrição</div>
+        <h2>Como se Inscrever</h2>
+        <p>O processo é simples e pode ser feito totalmente online.</p>
+      </div>
+      <div class="cards-grid" style="grid-template-columns: repeat(3,1fr);">
+        <div class="card fade-in stagger-1">
+          <div class="card-icon icon-red"><i class="fas fa-laptop"></i></div>
+          <h3>1. Acesse o Portal</h3>
+          <p>Crie sua conta no portal do candidato e preencha seus dados pessoais.</p>
+        </div>
+        <div class="card fade-in stagger-2">
+          <div class="card-icon icon-gold"><i class="fas fa-file-alt"></i></div>
+          <h3>2. Escolha o Curso</h3>
+          <p>Selecione o curso de sua preferência e escolha as datas das provas.</p>
+        </div>
+        <div class="card fade-in stagger-3">
+          <div class="card-icon icon-green"><i class="fas fa-check-circle"></i></div>
+          <h3>3. Confirme e Pague</h3>
+          <p>Confirme sua inscrição e realize o pagamento da taxa de inscrição.</p>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:48px;" class="fade-in">
+        <a href="https://pucpr.my.site.com/PortalCandidato/s/" target="_blank" class="btn btn-red" style="font-size:1.05rem;padding:18px 40px;">
+          Acessar Portal do Candidato <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-accent">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="section-tag">Cronograma</div>
+        <h2>Principais Datas</h2>
+        <p>Fique atento aos prazos importantes do Vestibular 2026.</p>
+      </div>
+      <div class="timeline fade-in">
+        <div class="timeline-item">
+          <div class="timeline-dot"><i class="fas fa-edit"></i></div>
+          <div class="timeline-content">
+            <h4>Inscrições Abertas</h4>
+            <p>Acesse o portal do candidato, preencha seus dados e escolha o curso desejado.</p>
+            <div class="date-badge">Março - Junho 2026</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"><i class="fas fa-pen"></i></div>
+          <div class="timeline-content">
+            <h4>Prova Escrita</h4>
+            <p>Provas de português, matemática e redação nos campus da PUCPR.</p>
+            <div class="date-badge">Julho 2026</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"><i class="fas fa-bullseye"></i></div>
+          <div class="timeline-content">
+            <h4>Resultado Preliminar</h4>
+            <p>Consulta do resultado via portal do candidato.</p>
+            <div class="date-badge">Agosto 2026</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"><i class="fas fa-graduation-cap"></i></div>
+          <div class="timeline-content">
+            <h4>Matrícula</h4>
+            <p>Confirmação da vaga e início do processo de matrícula.</p>
+            <div class="date-badge">Setembro 2026</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="section-tag">Dúvidas</div>
+        <h2>Perguntas Frequentes</h2>
+      </div>
+      <div style="max-width:800px;margin:0 auto;">
+        <div class="faq-item fade-in">
+          <button class="faq-question" onclick="this.parentElement.classList.toggle('active')">
+            Quais são as formas de ingresso? <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">A PUCPR oferece vestibular tradicional, ENEM, transferência e processos seletivos específicos para cada curso. Consulte o portal do candidato para mais detalhes.</div>
+        </div>
+        <div class="faq-item fade-in">
+          <button class="faq-question" onclick="this.parentElement.classList.toggle('active')">
+            Existem bolsas de estudo disponíveis? <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">Sim! A PUCPR oferece bolsas de até 100%通过 processo próprio, além de parcerias com organismos como ProUni e FIES. Acesse a página de bolsas para mais informações.</div>
+        </div>
+        <div class="faq-item fade-in">
+          <button class="faq-question" onclick="this.parentElement.classList.toggle('active')">
+            Posso trocar de curso depois de matriculado? <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">Sim, é possível solicitar transferência interna entre cursos, sujeito à vagas disponíveis e critérios acadêmicos específicos de cada escola.</div>
+        </div>
+        <div class="faq-item fade-in">
+          <button class="faq-question" onclick="this.parentElement.classList.toggle('active')">
+            O vestibular tem prova de redação? <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">Sim, a prova de redação é uma etapa obrigatória do vestibular tradicional da PUCPR e avalia competências argumentativas e de escrita do candidato.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-accent">
+    <div class="container">
+      <div class="cta-banner fade-in">
+        <div>
+          <h3>Precisa de ajuda?</h3>
+          <p>Nossa equipe está pronta para esclarecer suas dúvidas sobre o vestibular.</p>
+        </div>
+        <a href="https://api.whatsapp.com/send?phone=554132711555" target="_blank" class="btn btn-primary">
+          Fale Conosco <i class="fab fa-whatsapp"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">PUC<span>PR</span></div>
+          <p>Pontifícia Universidade Católica do Paraná. Excelência acadêmica com compromisso social desde 1959.</p>
+          <div class="footer-social">
+            <a href="https://www.facebook.com/pucpr/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/pucpr/" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://twitter.com/pucpr" target="_blank"><i class="fab fa-twitter"></i></a>
+            <a href="https://www.youtube.com/user/pucprtv" target="_blank"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h5>Acadêmico</h5>
+          <ul>
+            <li><a href="graduacao.html">Graduação</a></li>
+            <li><a href="https://estudenapuc.pucpr.br/pos-graduacao/" target="_blank">Pós-Graduação</a></li>
+            <li><a href="https://www.pucpr.br/estude-na-pucpr/mestrado-e-doutorado/" target="_blank">Mestrado e Doutorado</a></li>
+            <li><a href="biblioteca.html">Biblioteca Online</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Institucional</h5>
+          <ul>
+            <li><a href="a-universidade.html">A Universidade</a></li>
+            <li><a href="escolas.html">Escolas e Câmpus</a></li>
+            <li><a href="https://www.pucpr.br/a-universidade/internacionalizacao/" target="_blank">Internacionalização</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Contato</h5>
+          <ul>
+            <li><a href="tel:+554132711555"><i class="fas fa-phone"></i> (41) 3271-1555</a></li>
+            <li><a href="https://api.whatsapp.com/send?phone=554132711555" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a></li>
+            <li><a href="mailto:contato@pucpr.br"><i class="fas fa-envelope"></i> contato@pucpr.br</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 PUCPR - Todos os direitos reservados.</span>
+        <a href="https://www.pucpr.br/aviso-de-privacidade/" target="_blank">Privacidade e Proteção de Dados</a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-arrow-up"></i></button>
+  <script src="js/main.js"></script>
+</body>
+</html>

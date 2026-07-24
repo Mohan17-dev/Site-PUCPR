@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biblioteca - PUCPR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <div class="marista-bar">
+    <div class="container">
+      <div class="marista-left">
+        <a href="https://grupomarista.org.br/" target="_blank" class="marista-logo">GRUPO MARISTA</a>
+        <a href="https://grupomarista.org.br/missao-marista/" target="_blank">CONHEÇA A MISSÃO MARISTA</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="utility-bar">
+    <div class="container">
+      <ul class="utility-links">
+        <li>Login:</li>
+        <li><a href="https://www.pucpr.br/estudante/" target="_blank">Estudante</a></li>
+        <li><a href="https://www.pucpr.br/professor/" target="_blank">Professor/Colaborador</a></li>
+      </ul>
+      <div class="utility-right">
+        <a href="https://api.whatsapp.com/send?phone=554132711555" target="_blank"><i class="fab fa-whatsapp"></i> Atendimento</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="header" id="header">
+    <div class="container">
+      <a href="index.html" class="logo-text">
+        <span class="sigla">PUCPR</span>
+        <span class="nome">Pontifícia Universidade Católica do Paraná</span>
+      </a>
+      <nav class="main-nav">
+        <a href="a-universidade.html">A Universidade</a>
+        <a href="escolas.html">Escolas</a>
+        <a href="graduacao.html">Graduação</a>
+        <a href="biblioteca.html" class="active">Biblioteca</a>
+        <a href="vestibular.html">Vestibular</a>
+        <button class="search-btn" onclick="toggleSearch()"><i class="fas fa-search"></i></button>
+      </nav>
+      <div class="hamburger" onclick="toggleMobileNav()"><span></span><span></span><span></span></div>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobileNav">
+    <div class="mobile-nav-header">
+      <a href="index.html" class="logo-text"><span class="sigla">PUCPR</span></a>
+      <button class="mobile-nav-close" onclick="toggleMobileNav()"><i class="fas fa-times"></i></button>
+    </div>
+    <ul>
+      <li><a href="a-universidade.html">A Universidade</a></li>
+      <li><a href="escolas.html">Escolas e Câmpus</a></li>
+      <li><a href="graduacao.html">Graduação</a></li>
+      <li><a href="biblioteca.html">Biblioteca</a></li>
+      <li><a href="vestibular.html">Vestibular</a></li>
+    </ul>
+  </div>
+
+  <div class="search-overlay" id="searchOverlay" onclick="toggleSearch()">
+    <div class="search-box" onclick="event.stopPropagation()">
+      <input type="text" placeholder="Buscar no acervo..." id="searchInput">
+      <button onclick="submitSearch()"><i class="fas fa-search"></i></button>
+    </div>
+  </div>
+
+  <section class="page-hero">
+    <div class="hero-pattern"></div>
+    <div class="container">
+      <div class="page-hero-content fade-in">
+        <div class="breadcrumb">
+          <a href="index.html">Início</a> <i class="fas fa-chevron-right" style="font-size:0.6rem;"></i> Biblioteca
+        </div>
+        <h1>Biblioteca <span class="highlight">Online</span></h1>
+        <p>Acesse o acervo digital da PUCPR com milhares de livros, artigos, periódicos e recursos eletrônicos para seu desenvolvimento acadêmico.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="section-tag">Acervo</div>
+        <h2>Recursos Disponíveis</h2>
+        <p>Explore os serviços e recursos oferecidos pela biblioteca da PUCPR.</p>
+      </div>
+      <div class="cards-grid">
+        <a href="https://pergamum-biblioteca.pucpr.br/meupergamum" target="_blank" class="card fade-in stagger-1">
+          <div class="card-icon icon-red"><i class="fas fa-user"></i></div>
+          <h3>Meu Perfil</h3>
+          <p>Acesse seu histórico de empréstimos, reservas e multas na biblioteca.</p>
+          <div class="card-link">Acessar <i class="fas fa-arrow-right"></i></div>
+        </a>
+        <a href="https://pergamum-biblioteca.pucpr.br/" target="_blank" class="card fade-in stagger-2">
+          <div class="card-icon icon-blue"><i class="fas fa-search"></i></div>
+          <h3>Busca no Acervo</h3>
+          <p>Pesquise livros, artigos e periódicos disponíveis no acervo completo.</p>
+          <div class="card-link">Pesquisar <i class="fas fa-arrow-right"></i></div>
+        </a>
+        <a href="https://www.pucpr.br/biblioteca-em-movimento/" target="_blank" class="card fade-in stagger-3">
+          <div class="card-icon icon-gold"><i class="fas fa-book-open"></i></div>
+          <h3>Biblioteca em Movimento</h3>
+          <p>Conheça as ações e projetos da biblioteca da PUCPR.</p>
+          <div class="card-link">Saiba mais <i class="fas fa-arrow-right"></i></div>
+        </a>
+        <a href="https://www.pucpr.br/biblioteca/biblioteca-online/" target="_blank" class="card fade-in stagger-1">
+          <div class="card-icon icon-green"><i class="fas fa-database"></i></div>
+          <h3>Bases de Dados</h3>
+          <p>Acesse bases científicas internacionais como Scopus, Web of Science e mais.</p>
+          <div class="card-link">Acessar <i class="fas fa-arrow-right"></i></div>
+        </a>
+        <a href="https://www.pucpr.br/biblioteca/biblioteca-online/" target="_blank" class="card fade-in stagger-2">
+          <div class="card-icon icon-red"><i class="fas fa-file-pdf"></i></div>
+          <h3>Periódicos Eletrônicos</h3>
+          <p>Artigos científicos e periódicos de todas as áreas do conhecimento.</p>
+          <div class="card-link">Explorar <i class="fas fa-arrow-right"></i></div>
+        </a>
+        <a href="https://www.pucpr.br/biblioteca/biblioteca-online/" target="_blank" class="card fade-in stagger-3">
+          <div class="card-icon icon-blue"><i class="fas fa-graduation-cap"></i></div>
+          <h3>Normas ABNT</h3>
+          <p>Guia completo para formatação de trabalhos acadêmicos segundo ABNT.</p>
+          <div class="card-link">Consultar <i class="fas fa-arrow-right"></i></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-accent">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="section-tag">Serviços</div>
+        <h2>Como Utilizar</h2>
+        <p>Serviços disponíveis para estudantes, professores e servidores.</p>
+      </div>
+      <div style="max-width:800px;margin:0 auto;">
+        <div class="info-list">
+          <div class="info-item fade-in">
+            <div class="info-icon icon-red"><i class="fas fa-book-reader"></i></div>
+            <div>
+              <h4>Empréstimo de Livros</h4>
+              <p>Estudantes podem emprestar até 5 livros por 15 dias. Professores até 15 livros por 30 dias.</p>
+            </div>
+          </div>
+          <div class="info-item fade-in">
+            <div class="info-icon icon-gold"><i class="fas fa-desktop"></i></div>
+            <div>
+              <h4>Espaços de Estudo</h4>
+              <p>Salas de estudo individual e grupos, com acesso Wi-Fi e tomadas para notebooks.</p>
+            </div>
+          </div>
+          <div class="info-item fade-in">
+            <div class="info-icon icon-blue"><i class="fas fa-print"></i></div>
+            <div>
+              <h4>Impressão e Cópia</h4>
+              <p>Serviços de impressão, cópia e digitalização disponíveis nas unidades.</p>
+            </div>
+          </div>
+          <div class="info-item fade-in">
+            <div class="info-icon icon-green"><i class="fas fa-headset"></i></div>
+            <div>
+              <h4>Referência e orientação</h4>
+              <p>Profissionais prontos para ajudar em pesquisas e uso de bases de dados.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="cta-banner fade-in">
+        <div>
+          <h3>Explore o Acervo Digital</h3>
+          <p>Milhares de recursos disponíveis 24h para apoiar seus estudos e pesquisas.</p>
+        </div>
+        <a href="https://pergamum-biblioteca.pucpr.br/" target="_blank" class="btn btn-primary">
+          Acessar Biblioteca <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">PUC<span>PR</span></div>
+          <p>Pontifícia Universidade Católica do Paraná. Excelência acadêmica com compromisso social desde 1959.</p>
+          <div class="footer-social">
+            <a href="https://www.facebook.com/pucpr/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/pucpr/" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://twitter.com/pucpr" target="_blank"><i class="fab fa-twitter"></i></a>
+            <a href="https://www.youtube.com/user/pucprtv" target="_blank"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h5>Acadêmico</h5>
+          <ul>
+            <li><a href="graduacao.html">Graduação</a></li>
+            <li><a href="https://estudenapuc.pucpr.br/pos-graduacao/" target="_blank">Pós-Graduação</a></li>
+            <li><a href="https://www.pucpr.br/estude-na-pucpr/mestrado-e-doutorado/" target="_blank">Mestrado e Doutorado</a></li>
+            <li><a href="biblioteca.html">Biblioteca Online</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Institucional</h5>
+          <ul>
+            <li><a href="a-universidade.html">A Universidade</a></li>
+            <li><a href="escolas.html">Escolas e Câmpus</a></li>
+            <li><a href="https://www.pucpr.br/a-universidade/internacionalizacao/" target="_blank">Internacionalização</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Contato</h5>
+          <ul>
+            <li><a href="tel:+554132711555"><i class="fas fa-phone"></i> (41) 3271-1555</a></li>
+            <li><a href="https://api.whatsapp.com/send?phone=554132711555" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a></li>
+            <li><a href="mailto:contato@pucpr.br"><i class="fas fa-envelope"></i> contato@pucpr.br</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 PUCPR - Todos os direitos reservados.</span>
+        <a href="https://www.pucpr.br/aviso-de-privacidade/" target="_blank">Privacidade e Proteção de Dados</a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-arrow-up"></i></button>
+  <script src="js/main.js"></script>
+</body>
+</html>

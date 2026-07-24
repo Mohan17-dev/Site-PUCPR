@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Universidade - PUCPR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-bottom: 60px;
+    }
+    .stat-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      padding: 32px 24px;
+      text-align: center;
+      border: 1px solid var(--border-light);
+      transition: var(--transition);
+    }
+    .stat-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .stat-card .stat-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: var(--pucpr-red);
+      line-height: 1;
+    }
+    .stat-card .stat-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+    .timeline-vertical { position: relative; padding-left: 40px; }
+    .timeline-vertical::before {
+      content: '';
+      position: absolute;
+      left: 15px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--pucpr-red), var(--pucpr-gold));
+    }
+    .tl-item { margin-bottom: 32px; position: relative; }
+    .tl-item::before {
+      content: '';
+      position: absolute;
+      left: -33px;
+      top: 6px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--pucpr-red);
+      border: 3px solid var(--pucpr-light);
+    }
+    .tl-item h4 { font-size: 1.05rem; font-weight: 700; margin-bottom: 4px; }
+    .tl-item .tl-year { font-size: 0.78rem; font-weight: 700; color: var(--pucpr-gold); margin-bottom: 6px; }
+    .tl-item p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }
+    @media (max-width: 768px) { .stats-row { grid-template-columns: 1fr 1fr; } }
+  </style>
+</head>
+<body>
+
+  <div class="marista-bar">
+    <div class="container">
+      <div class="marista-left">
+        <a href="https://grupomarista.org.br/" target="_blank" class="marista-logo">GRUPO MARISTA</a>
+        <a href="https://grupomarista.org.br/missao-marista/" target="_blank">CONHEÇA A MISSÃO MARISTA</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="utility-bar">
+    <div class="container">
+      <ul class="utility-links">
+        <li>Login:</li>
+        <li><a href="https://www.pucpr.br/estudante/" target="_blank">Estudante</a></li>
+        <li><a href="https://www.pucpr.br/professor/" target="_blank">Professor/Colaborador</a></li>
+      </ul>
+      <div class="utility-right">
+        <a href="https://api.whatsapp.com/send?phone=554132711555" target="_blank"><i class="fab fa-whatsapp"></i> Atendimento</a>
+        <a href="https://en.pucpr.br/" target="_blank"><i class="fas fa-globe"></i> International</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="header" id="header">
+    <div class="container">
+      <a href="index.html" class="logo-text">
+        <span class="sigla">PUCPR</span>
+        <span class="nome">Pontifícia Universidade Católica do Paraná</span>
+      </a>
+      <nav class="main-nav">
+        <a href="a-universidade.html" class="active">A Universidade</a>
+        <a href="escolas.html">Escolas</a>
+        <a href="graduacao.html">Graduação</a>
+        <a href="biblioteca.html">Biblioteca</a>
+        <a href="vestibular.html">Vestibular</a>
+        <button class="search-btn" onclick="toggleSearch()"><i class="fas fa-search"></i></button>
+      </nav>
+      <div class="hamburger" onclick="toggleMobileNav()"><span></span><span></span><span></span></div>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobileNav">
+    <div class="mobile-nav-header">
+      <a href="index.html" class="logo-text"><span class="sigla">PUCPR</span></a>
+      <button class="mobile-nav-close" onclick="toggleMobileNav()"><i class="fas fa-times"></i></button>
+    </div>
+    <ul>
+      <li><a href="a-universidade.html">A Universidade</a></li>
+      <li><a href="escolas.html">Escolas e Câmpus</a></li>
+      <li><a href="graduacao.html">Graduação</a></li>
+      <li><a href="biblioteca.html">Biblioteca</a></li>
+      <li><a href="vestibular.html">Vestibular</a></li>
+    </ul>
+  </div>
+
+  <div class="search-overlay" id="searchOverlay" onclick="toggleSearch()">
+    <div class="search-box" onclick="event.stopPropagation()">
+      <input type="text" placeholder="O que você está procurando?" id="searchInput">
+      <button onclick="submitSearch()"><i class="fas fa-search"></i></button>
+    </div>
+  </div>
+
+  <section class="page-hero">
+    <div class="hero-pattern"></div>
+    <div class="container">
+      <div class="page-hero-content fade-in">
+        <div class="breadcrumb">
+          <a href="index.html">Início</a> <i class="fas fa-chevron-right" style="font-size:0.6rem;"></i> A Universidade
+        </div>
+        <h1>A <span class="highlight">Universidade</span></h1>
+        <p>Conheça a história, a missão e os valores que fazem da PUCPR uma instituição de referência no ensino superior brasileiro.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="stats-row fade-in">
+        <div class="stat-card">
+          <div class="stat-value">65+</div>
+          <div class="stat-label">Anos de história</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">30k</div>
+          <div class="stat-label">Estudantes</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">4</div>
+          <div class="stat-label">Câmpus</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">200+</div>
+          <div class="stat-label">Cursos</div>
+        </div>
+      </div>
+
+      <div class="section-header fade-in">
+        <div class="section-tag">Nossa História</div>
+        <h2>Tradição e Inovação</h2>
+        <p>Desde 1959, a PUCPR transforma vidas através do conhecimento, com base nos valores maristas de educação integral.</p>
+      </div>
+
+      <div style="max-width:700px;margin:0 auto;">
+        <div class="timeline-vertical fade-in">
+          <div class="tl-item">
+            <div class="tl-year">1959</div>
+            <h4>Fundação da PUCPR</h4>
+            <p>Criada pelo Grupo Marista com a missão de oferecer educação de excelência com compromisso social.</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">1970</div>
+            <h4>Expansão dos Cursos</h4>
+            <p>Ampliação significativa da grade de cursos de graduação e início das atividades de pesquisa.</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">1990</div>
+            <h4>Internacionalização</h4>
+            <p>Primeiros convênios internacionais e programa de intercâmbio com universidades europeias.</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">2010</div>
+            <h4>Rankings Nacionais</h4>
+            <p>Consolidação como melhor universidade privada do Paraná em diversos rankings de avaliação.</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">2024</div>
+            <h4>Inovação e IA</h4>
+            <p>Implementação de laboratórios de inteligência artificial e novos programas de pós-graduação.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-accent">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="section-tag">Identidade</div>
+        <h2>Missão e Valores</h2>
+      </div>
+      <div class="cards-grid" style="grid-template-columns: repeat(3,1fr);">
+        <div class="card fade-in stagger-1">
+          <div class="card-icon icon-red"><i class="fas fa-bullseye"></i></div>
+          <h3>Missão</h3>
+          <p>Contribuir para a construção de uma sociedade justa e humana, por meio da educação integral, pesquisa e extensão.</p>
+        </div>
+        <div class="card fade-in stagger-2">
+          <div class="card-icon icon-gold"><i class="fas fa-eye"></i></div>
+          <h3>Visão</h3>
+          <p>Ser referência nacional e internacional em educação, pesquisa e inovação, com impacto social positivo.</p>
+        </div>
+        <div class="card fade-in stagger-3">
+          <div class="card-icon icon-blue"><i class="fas fa-heart"></i></div>
+          <h3>Valores</h3>
+          <p>Excelência, ética, solidariedade, diversidade, sustentabilidade e compromisso com a vida.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="section-tag">Estrutura</div>
+        <h2>Onde Estamos</h2>
+        <p>A PUCPR está presente em diferentes cidades, levando educação de qualidade a todo o Paraná.</p>
+      </div>
+      <div class="cards-grid" style="grid-template-columns: repeat(2,1fr);">
+        <a href="https://www.pucpr.br/a-universidade/onde-estamos/" target="_blank" class="card fade-in stagger-1">
+          <div class="card-icon icon-red"><i class="fas fa-city"></i></div>
+          <h3>Curitiba</h3>
+          <p>Campus principal com todas as escolas e infraestrutura completa de ensino, pesquisa e extensão.</p>
+          <div class="card-link">Ver no mapa <i class="fas fa-arrow-right"></i></div>
+        </a>
+        <a href="https://www.pucpr.br/a-universidade/onde-estamos/" target="_blank" class="card fade-in stagger-2">
+          <div class="card-icon icon-blue"><i class="fas fa-map-marker-alt"></i></div>
+          <h3>Maringá</h3>
+          <p>Campus com cursos de graduação e pós-graduação atendendo o norte paranaense.</p>
+          <div class="card-link">Ver no mapa <i class="fas fa-arrow-right"></i></div>
+        </a>
+        <a href="https://www.pucpr.br/campus-toledo/" target="_blank" class="card fade-in stagger-1">
+          <div class="card-icon icon-green"><i class="fas fa-map-pin"></i></div>
+          <h3>Toledo</h3>
+          <p>Formação profissional para o oeste paranaense com cursos nas áreas de saúde e negócios.</p>
+          <div class="card-link">Ver no mapa <i class="fas fa-arrow-right"></i></div>
+        </a>
+        <a href="https://www.pucpr.br/campus-florenca/" target="_blank" class="card fade-in stagger-2">
+          <div class="card-icon icon-gold"><i class="fas fa-globe-europe"></i></div>
+          <h3>Florence - Itália</h3>
+          <p>PUCPR Florence at KSU - Campus internacional para programas de intercâmbio.</p>
+          <div class="card-link">Ver no mapa <i class="fas fa-arrow-right"></i></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">PUC<span>PR</span></div>
+          <p>Pontifícia Universidade Católica do Paraná. Excelência acadêmica com compromisso social desde 1959.</p>
+          <div class="footer-social">
+            <a href="https://www.facebook.com/pucpr/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/pucpr/" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://twitter.com/pucpr" target="_blank"><i class="fab fa-twitter"></i></a>
+            <a href="https://www.youtube.com/user/pucprtv" target="_blank"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h5>Acadêmico</h5>
+          <ul>
+            <li><a href="graduacao.html">Graduação</a></li>
+            <li><a href="https://estudenapuc.pucpr.br/pos-graduacao/" target="_blank">Pós-Graduação</a></li>
+            <li><a href="https://www.pucpr.br/estude-na-pucpr/mestrado-e-doutorado/" target="_blank">Mestrado e Doutorado</a></li>
+            <li><a href="biblioteca.html">Biblioteca Online</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Institucional</h5>
+          <ul>
+            <li><a href="a-universidade.html">A Universidade</a></li>
+            <li><a href="escolas.html">Escolas e Câmpus</a></li>
+            <li><a href="https://www.pucpr.br/a-universidade/internacionalizacao/" target="_blank">Internacionalização</a></li>
+            <li><a href="https://grupomarista.org.br/" target="_blank">Grupo Marista</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Contato</h5>
+          <ul>
+            <li><a href="tel:+554132711555"><i class="fas fa-phone"></i> (41) 3271-1555</a></li>
+            <li><a href="https://api.whatsapp.com/send?phone=554132711555" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a></li>
+            <li><a href="mailto:contato@pucpr.br"><i class="fas fa-envelope"></i> contato@pucpr.br</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 PUCPR - Todos os direitos reservados.</span>
+        <a href="https://www.pucpr.br/aviso-de-privacidade/" target="_blank">Privacidade e Proteção de Dados</a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-arrow-up"></i></button>
+  <script src="js/main.js"></script>
+</body>
+</html>

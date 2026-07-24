@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Graduação - PUCPR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <div class="marista-bar">
+    <div class="container">
+      <div class="marista-left">
+        <a href="https://grupomarista.org.br/" target="_blank" class="marista-logo">GRUPO MARISTA</a>
+        <a href="https://grupomarista.org.br/missao-marista/" target="_blank">CONHEÇA A MISSÃO MARISTA</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="utility-bar">
+    <div class="container">
+      <ul class="utility-links">
+        <li>Login:</li>
+        <li><a href="https://www.pucpr.br/estudante/" target="_blank">Estudante</a></li>
+        <li><a href="https://www.pucpr.br/professor/" target="_blank">Professor/Colaborador</a></li>
+        <li><a href="https://www.pucpr.br/vestibular/" target="_blank">Vestibulando</a></li>
+      </ul>
+      <div class="utility-right">
+        <a href="https://api.whatsapp.com/send?phone=554132711555" target="_blank"><i class="fab fa-whatsapp"></i> Atendimento</a>
+        <a href="https://en.pucpr.br/" target="_blank"><i class="fas fa-globe"></i> International</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="header" id="header">
+    <div class="container">
+      <a href="index.html" class="logo-text">
+        <span class="sigla">PUCPR</span>
+        <span class="nome">Pontifícia Universidade Católica do Paraná</span>
+      </a>
+      <nav class="main-nav">
+        <a href="a-universidade.html">A Universidade</a>
+        <a href="escolas.html">Escolas</a>
+        <a href="graduacao.html" class="active">Graduação</a>
+        <a href="biblioteca.html">Biblioteca</a>
+        <a href="vestibular.html">Vestibular</a>
+        <button class="search-btn" onclick="toggleSearch()"><i class="fas fa-search"></i></button>
+      </nav>
+      <div class="hamburger" onclick="toggleMobileNav()"><span></span><span></span><span></span></div>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobileNav">
+    <div class="mobile-nav-header">
+      <a href="index.html" class="logo-text"><span class="sigla">PUCPR</span></a>
+      <button class="mobile-nav-close" onclick="toggleMobileNav()"><i class="fas fa-times"></i></button>
+    </div>
+    <ul>
+      <li><a href="a-universidade.html">A Universidade</a></li>
+      <li><a href="escolas.html">Escolas e Câmpus</a></li>
+      <li><a href="graduacao.html">Graduação</a></li>
+      <li><a href="biblioteca.html">Biblioteca</a></li>
+      <li><a href="vestibular.html">Vestibular</a></li>
+    </ul>
+  </div>
+
+  <div class="search-overlay" id="searchOverlay" onclick="toggleSearch()">
+    <div class="search-box" onclick="event.stopPropagation()">
+      <input type="text" placeholder="O que você está procurando?" id="searchInput">
+      <button onclick="submitSearch()"><i class="fas fa-search"></i></button>
+    </div>
+  </div>
+
+  <section class="page-hero">
+    <div class="hero-pattern"></div>
+    <div class="container">
+      <div class="page-hero-content fade-in">
+        <div class="breadcrumb">
+          <a href="index.html">Início</a> <i class="fas fa-chevron-right" style="font-size:0.6rem;"></i> Graduação
+        </div>
+        <h1>Cursos de <span class="highlight">Graduação</span></h1>
+        <p>Mais de 60 cursos de graduação com excelência acadêmica, mercado de trabalho e compromisso social. Escolha o curso que vai transformar seu futuro.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="section-tag">Por que PUCPR</div>
+        <h2>Vantagens da Graduação</h2>
+        <p>Conheça os diferenciais que fazem da PUCPR a melhor escolha para sua formação.</p>
+      </div>
+      <div class="cards-grid">
+        <div class="card fade-in stagger-1">
+          <div class="card-icon icon-red"><i class="fas fa-trophy"></i></div>
+          <h3>Excelência Reconhecida</h3>
+          <p>Rankings nacionais e internacionais confirmam a qualidade do ensino e da pesquisa.</p>
+          <div class="card-link">Saiba mais <i class="fas fa-arrow-right"></i></div>
+        </div>
+        <div class="card fade-in stagger-2">
+          <div class="card-icon icon-gold"><i class="fas fa-globe-americas"></i></div>
+          <h3>Internacionalização</h3>
+          <p>Programas de intercâmbio com universidades na Europa, EUA e outros países.</p>
+          <div class="card-link">Saiba mais <i class="fas fa-arrow-right"></i></div>
+        </div>
+        <div class="card fade-in stagger-3">
+          <div class="card-icon icon-blue"><i class="fas fa-hand-holding-heart"></i></div>
+          <h3>Compromisso Social</h3>
+          <p>Projetos comunitários e extensão que conectam a universidade à sociedade.</p>
+          <div class="card-link">Saiba mais <i class="fas fa-arrow-right"></i></div>
+        </div>
+        <div class="card fade-in stagger-1">
+          <div class="card-icon icon-green"><i class="fas fa-flask"></i></div>
+          <h3>Pesquisa e Inovação</h3>
+          <p>Laboratórios modernos e grupos de pesquisa de alto nível.</p>
+          <div class="card-link">Saiba mais <i class="fas fa-arrow-right"></i></div>
+        </div>
+        <div class="card fade-in stagger-2">
+          <div class="card-icon icon-red"><i class="fas fa-briefcase"></i></div>
+          <h3>Inserção Profissional</h3>
+          <p>Estágios, projetos práticos e parcerias com empresas referência no mercado.</p>
+          <div class="card-link">Saiba mais <i class="fas fa-arrow-right"></i></div>
+        </div>
+        <div class="card fade-in stagger-3">
+          <div class="card-icon icon-gold"><i class="fas fa-award"></i></div>
+          <h3>Bolsas e Financiamentos</h3>
+          <p>Diversas oportunidades de bolsas para facilitar seu acesso à educação superior.</p>
+          <div class="card-link">Saiba mais <i class="fas fa-arrow-right"></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-accent">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="section-tag">Escolas</div>
+        <h2>Encontre seu Curso</h2>
+        <p>Explore os cursos oferecidos por cada escola da PUCPR.</p>
+      </div>
+      <div class="cards-grid">
+        <a href="https://www.pucpr.br/graduacao/?escola=escola-de-direito" target="_blank" class="card fade-in stagger-1">
+          <div class="card-icon icon-red"><i class="fas fa-balance-scale"></i></div>
+          <h3>Escola de Direito</h3>
+          <p>Direito com foco em prática profissional e inserção no mercado.</p>
+          <div class="card-link">Ver cursos <i class="fas fa-arrow-right"></i></div>
+        </a>
+        <a href="https://www.pucpr.br/graduacao/?escola=escola-de-medicina-e-ciencias-da-vida" target="_blank" class="card fade-in stagger-2">
+          <div class="card-icon icon-blue"><i class="fas fa-heartbeat"></i></div>
+          <h3>Escola de Medicina</h3>
+          <p>Medicina, enfermagem, fisioterapia e ciências da saúde.</p>
+          <div class="card-link">Ver cursos <i class="fas fa-arrow-right"></i></div>
+        </a>
+        <a href="https://www.pucpr.br/graduacao/?escola=escola-politecnica" target="_blank" class="card fade-in stagger-3">
+          <div class="card-icon icon-green"><i class="fas fa-cogs"></i></div>
+          <h3>Escola Politécnica</h3>
+          <p>Engenharias, computação, arquitetura e design.</p>
+          <div class="card-link">Ver cursos <i class="fas fa-arrow-right"></i></div>
+        </a>
+        <a href="https://www.pucpr.br/graduacao/?escola=escola-de-negocios" target="_blank" class="card fade-in stagger-1">
+          <div class="card-icon icon-gold"><i class="fas fa-chart-line"></i></div>
+          <h3>Escola de Negócios</h3>
+          <p>Administração, contabilidade, economia e comércio internacional.</p>
+          <div class="card-link">Ver cursos <i class="fas fa-arrow-right"></i></div>
+        </a>
+        <a href="https://www.pucpr.br/graduacao/?escola=escola-de-belas-artes" target="_blank" class="card fade-in stagger-2">
+          <div class="card-icon icon-red"><i class="fas fa-palette"></i></div>
+          <h3>Escola de Belas Artes</h3>
+          <p>Arte, design, comunicação visual e moda.</p>
+          <div class="card-link">Ver cursos <i class="fas fa-arrow-right"></i></div>
+        </a>
+        <a href="https://www.pucpr.br/graduacao/?escola=escola-de-educacao-e-humanidades" target="_blank" class="card fade-in stagger-3">
+          <div class="card-icon icon-blue"><i class="fas fa-users"></i></div>
+          <h3>Escola de Educação</h3>
+          <p>Pedagogia, psicologia, serviços sociais e ciências humanas.</p>
+          <div class="card-link">Ver cursos <i class="fas fa-arrow-right"></i></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="cta-banner fade-in">
+        <div>
+          <h3>Garanta sua vaga na Graduação</h3>
+          <p>As inscrições para o Vestibular 2026 estão abertas. Não perca a oportunidade.</p>
+        </div>
+        <a href="vestibular.html" class="btn btn-primary">
+          Inscreva-se Agora <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">PUC<span>PR</span></div>
+          <p>Pontifícia Universidade Católica do Paraná. Excelência acadêmica com compromisso social desde 1959.</p>
+          <div class="footer-social">
+            <a href="https://www.facebook.com/pucpr/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/pucpr/" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://twitter.com/pucpr" target="_blank"><i class="fab fa-twitter"></i></a>
+            <a href="https://www.youtube.com/user/pucprtv" target="_blank"><i class="fab fa-youtube"></i></a>
+            <a href="https://www.linkedin.com/school/pucpr/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h5>Acadêmico</h5>
+          <ul>
+            <li><a href="graduacao.html">Graduação</a></li>
+            <li><a href="https://estudenapuc.pucpr.br/pos-graduacao/" target="_blank">Pós-Graduação</a></li>
+            <li><a href="https://www.pucpr.br/estude-na-pucpr/mestrado-e-doutorado/" target="_blank">Mestrado e Doutorado</a></li>
+            <li><a href="biblioteca.html">Biblioteca Online</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Institucional</h5>
+          <ul>
+            <li><a href="a-universidade.html">A Universidade</a></li>
+            <li><a href="escolas.html">Escolas e Câmpus</a></li>
+            <li><a href="https://www.pucpr.br/a-universidade/internacionalizacao/" target="_blank">Internacionalização</a></li>
+            <li><a href="https://grupomarista.org.br/" target="_blank">Grupo Marista</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Contato</h5>
+          <ul>
+            <li><a href="tel:+554132711555"><i class="fas fa-phone"></i> (41) 3271-1555</a></li>
+            <li><a href="https://api.whatsapp.com/send?phone=554132711555" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a></li>
+            <li><a href="mailto:contato@pucpr.br"><i class="fas fa-envelope"></i> contato@pucpr.br</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 PUCPR - Todos os direitos reservados.</span>
+        <a href="https://www.pucpr.br/aviso-de-privacidade/" target="_blank">Privacidade e Proteção de Dados</a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-arrow-up"></i></button>
+  <script src="js/main.js"></script>
+</body>
+</html>
